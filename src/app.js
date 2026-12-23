@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import perguntar from "./routes/perguntar.js";
 
 const app = express();
@@ -11,7 +11,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://SEU-SITE.vercel.app", // troque pela URL real depois do deploy na Vercel
+      "https://vibe-do-dia-api.vercel.app", // troque pela URL real depois do deploy na Vercel
     ],
   }),
 );
