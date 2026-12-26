@@ -1,0 +1,171 @@
+{
+  "name": "signos_resumir",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "339d38c3-a712-4a67-85ed-8d3485720a2e",
+              "name": "signo",
+              "value": "={{ $json.body.signo }}",
+              "type": "string"
+            },
+            {
+              "id": "1e71bbc8-116a-4305-b341-1e9e6e5065c6",
+              "name": "texto",
+              "value": "={{ $json.body.texto }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        464
+      ],
+      "id": "73c1b52c-7f2b-43e0-bbfc-cef8a3c5e5b2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/resumir",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "signo",
+              "value": "={{ $json.signo }}"
+            },
+            {
+              "name": "texto",
+              "value": "={{ $json.body.texto }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        32,
+        464
+      ],
+      "id": "75743302-941d-4216-b9e8-26bbe367d0f9",
+      "name": "HTTP Request",
+      "notesInFlow": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        256,
+        368
+      ],
+      "id": "94dde747-a661-4a63-9e1f-a9dcdad3aadf",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "resumir",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "http://localhost:5173"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -416,
+        464
+      ],
+      "id": "1e128542-9f3a-4b8b-996e-ab40678e31ae",
+      "name": "Webhook",
+      "webhookId": "50d2649b-5434-482a-8e3c-8c44421cbf24"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        256,
+        560
+      ],
+      "id": "8de894fe-5f52-441c-876c-f8033b5d1bd8",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "da5d3c45-597e-455c-868e-091b5888cfa3",
+  "meta": {
+    "instanceId": "d99f59b9969f9caab8d29fbe4b0cc684d6159efa28752f35defd62f0e07c85bc"
+  },
+  "nodeGroups": [],
+  "id": "IKqFUxK4Loo3KoIn",
+  "tags": []
+}

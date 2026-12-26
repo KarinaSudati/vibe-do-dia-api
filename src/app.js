@@ -3,6 +3,8 @@ import cors from "cors";
 import { rateLimit } from "express-rate-limit";
 import perguntar from "./routes/perguntar.js";
 import classificar from "./routes/classificar.js";
+import resumir from "./routes/resumir.js";
+import organizar from "./routes/organizar.js";
 
 const app = express();
 
@@ -29,6 +31,8 @@ app.use(
 
 app.use("/api", perguntar);
 app.use("/api", classificar);
+app.use("/api", resumir);
+app.use("/api", organizar);
 app.get("/", (req, res) => {
   res.json({ status: "ok", servico: "vibe-do-dia-api" });
 });

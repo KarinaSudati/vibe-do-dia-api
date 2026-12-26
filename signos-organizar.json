@@ -1,0 +1,161 @@
+{
+  "name": "signos-organizar",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "339d38c3-a712-4a67-85ed-8d3485720a2e",
+              "name": "signo",
+              "value": "={{ $json.body.signo }}",
+              "type": "string"
+            },
+            {
+              "id": "1e71bbc8-116a-4305-b341-1e9e6e5065c6",
+              "name": "tarefas",
+              "value": "={{ $json.body.tarefas\n}}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        464
+      ],
+      "id": "e20689eb-5404-409a-9c2e-a29ddef6c184",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/organizar",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"signo\": {{ JSON.stringify($json.signo) }},\n  \"tarefas\": {{ JSON.stringify($json.tarefas) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        32,
+        464
+      ],
+      "id": "dd0e7da0-cc13-43c1-b3bc-ce30a7cf85b4",
+      "name": "HTTP Request",
+      "notesInFlow": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        256,
+        368
+      ],
+      "id": "33f7e31d-05d0-4490-bf9c-0512172c41e6",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "organizar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "http://localhost:5173"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -416,
+        464
+      ],
+      "id": "65bd8a97-5690-47b5-90cc-d189f5674aa2",
+      "name": "Webhook",
+      "webhookId": "f6fcd675-f584-47f8-9569-6ca2624f159c"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        256,
+        560
+      ],
+      "id": "c50be0ad-c141-4e38-898f-4094ed497b09",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "468a09d1-e010-4fc2-a574-91b90ea52580",
+  "meta": {
+    "instanceId": "d99f59b9969f9caab8d29fbe4b0cc684d6159efa28752f35defd62f0e07c85bc"
+  },
+  "nodeGroups": [],
+  "id": "pFfeTsHoWHK3bypy",
+  "tags": []
+}
