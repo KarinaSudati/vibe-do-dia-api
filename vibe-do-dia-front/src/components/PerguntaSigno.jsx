@@ -7,28 +7,14 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { perguntarAoSigno } from "../services/api.js";
+import { perguntarAoSigno } from "../services/api";
+import { useAcaoIA } from "../hooks/useAcaoIA";
 
 export default function PerguntaSigno({ signo }) {
   const [pergunta, setPergunta] = useState("");
-  const [resposta, setResposta] = useState(null);
-  const [carregando, setCarregando] = useState(false);
-  const [erro, setErro] = useState("");
+  const { dados, carregando, erro, executar } = useAcaoIA(perguntarAoSigno);
 
-  async function enviar() {
-    if (!pergunta.trim()) return;
-    setCarregando(true);
-    setErro("");
-    setResposta(null);
-    try {
-      const dados = await perguntarAoSigno(signo.nome, pergunta.trim());
-      setResposta(dados);
-    } catch (e) {
-      setErro(e.message);
-    } finally {
-      setCarregando(false);
-    }
-  }
+  const enviar = () => pergunta.trim() && executar(signo.nome, pergunta.trim());
 
   return (
     <Box sx={{ mt: 3 }}>
@@ -52,21 +38,28 @@ export default function PerguntaSigno({ signo }) {
         sx={{ mt: 1 }}
         variant="contained"
       >
-        {carregando ? <CircularProgress size={20} /> : "Perguntar"}
+        {carregando ? <CircularProgress size={20} /> : <span>Perguntar</span>}
       </Button>
+
+      {carregando && (
+        <Typography variant="caption" sx={{ display: "block", mt: 1 }}>
+          Consultando os astros... a primeira pergunta pode demorar um pouco.
+        </Typography>
+      )}
 
       {erro && (
         <Alert severity="error" sx={{ mt: 2 }}>
           {erro}
         </Alert>
       )}
-      {resposta && (
+
+      {dados && (
         <Alert
-          severity={resposta.fora_do_escopo ? "info" : "success"}
+          severity={dados.fora_do_escopo ? "info" : "success"}
           icon={false}
           sx={{ mt: 2 }}
         >
-          {resposta.resposta}
+          {dados.resposta}
         </Alert>
       )}
     </Box>
