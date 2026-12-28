@@ -7,7 +7,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { perguntarAoSigno } from "../../../src/services/perguntarApi.js";
+import { perguntarAoSigno } from "../services/api.js";
 
 export default function PerguntaSigno({ signo }) {
   const [pergunta, setPergunta] = useState("");
