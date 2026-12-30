@@ -12,10 +12,7 @@ app.set("trust proxy", 1); // o Render fica atrás de um proxy
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://vibe-do-dia-api.vercel.app", // troque pela URL real depois do deploy na Vercel
-    ],
+    origin: ["http://localhost:5173", "https://vibe-do-dia-api.vercel.app"],
   }),
 );
 app.use(express.json());
