@@ -12,6 +12,7 @@ const Home = () => {
       <Typography
         variant="h1"
         sx={{
+          color: "#fff",
           textAlign: "center",
           fontFamily: "serif",
           fontSize: { xs: "1.5rem", md: "2.5rem" },
