@@ -5,7 +5,7 @@ export default function MainLayout({ children }) {
     <Box
       sx={{
         minHeight: "100vh",
-        bgcolor: "#64698d",
+        bgcolor: "#0e1336",
       }}
     >
       {children}
