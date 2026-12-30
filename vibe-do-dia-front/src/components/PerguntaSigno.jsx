@@ -17,7 +17,7 @@ export default function PerguntaSigno({ signo }) {
   const enviar = () => pergunta.trim() && executar(signo.nome, pergunta.trim());
 
   return (
-    <Box sx={{ mt: 3 }}>
+    <Box sx={{ mt: 2 }}>
       <Typography variant="subtitle1" gutterBottom>
         Pergunte ao seu signo
       </Typography>
@@ -29,7 +29,7 @@ export default function PerguntaSigno({ signo }) {
         value={pergunta}
         onChange={(e) => setPergunta(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && enviar()}
-        slotProps={{ htmlInput: { maxLength: 300 } }}
+        slotProps={{ htmlInput: { maxLength: 300, autoComplete: "off" } }}
       />
 
       <Button
